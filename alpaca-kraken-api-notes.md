@@ -1,4 +1,4 @@
-# Alpaca + Kraken — API cheat sheet
+# Alpaca + Kraken — API notes
 
 **Current setup: Alpaca only, for US stocks and crypto.** Kraken waits until we have more Alpaca experience.
 

@@ -1,4 +1,4 @@
-# Naked Statistics — cheat sheet
+# Naked Statistics — key points
 
 ## Descriptive stats
 

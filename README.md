@@ -1,6 +1,6 @@
 # Quant Research Studio: knowledge notes
 
-Short notes and cheat sheets from the reading behind [quantresearch.studio](https://quantresearch.studio).
+Short notes from the reading behind [quantresearch.studio](https://quantresearch.studio).
 Free to read. One file per topic, written to be read at a glance.
 
 ## The notes
