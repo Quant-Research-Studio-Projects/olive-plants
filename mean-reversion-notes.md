@@ -487,3 +487,38 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
   3. Build about a thousand random trade sequences (the same trade can come up twice), each as long as the period ahead (e.g. 2 years).
   4. Work out the max drawdown of each one.
   5. Change the fraction and repeat, until the chance of a drawdown over X% matches the one you accept.
+
+## Day 7 (2026-12-08): chapter 9, Systems
+
+- Before trading any of these systems, test them in all market conditions (rising, falling,
+  sideways years).
+
+### 3-day high/low system
+
+- From *High Probability ETF Trading* (Larry Connors and Cesar Alvarez).
+- Bandy's basic version:
+  - Long after three lower days in a row.
+  - Short after three higher days in a row.
+- The full Connors rules ([source](https://quantifiedstrategies.substack.com/p/larry-connors-3-day-highlow-method)):
+  - Close above the 200-day average and below the 5-day average.
+  - Three lower highs and three lower lows in a row.
+  - Buy at the close. Sell at the close of the first day above the 5-day average.
+- Aggressive variation: already long and the price closes below the entry, buy a second position.
+
+### States vs impulses
+
+- **State:** a value (long or flat) that stays the same until its condition changes. Same idea as
+  the State design pattern.
+- **Impulse:** a single-bar spike on the day the condition is met. Nothing on the other days.
+- The 3-day system uses states.
+- For later: the State design pattern could decide the exit. With a trade open, the state says
+  stay in or sell each day, rebuilt from the bars, no storage.
+
+### Regime change
+
+- Two sets of rules and parameters. Each one is a model: trend following, pattern or mean
+  reversion.
+
+### S2 system (RSI)
+
+- Long when RSI drops below a level (31 in the book). Exit when it rises above 75.
