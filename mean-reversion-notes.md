@@ -7,8 +7,8 @@
 - We want to build systems a trader can trust and that will perform well.
 - Trust comes from four things: validation, understanding, distribution of profit, distribution of drawdown.
   - **Distribution of profit:** a backtest gives one result, but the future can play out in many
-    ways. Bandy shuffles the trades into many random orders and asks: "in 95 out of 100 possible
-    futures, how much did I make?" You get a range, not one number.
+    ways. Bandy builds many possible futures from trades picked at random (the same trade can come
+    up twice), and asks: "in 95 out of 100 possible futures, how much did I make?" You get a range, not one number.
   - **Distribution of drawdown:** the same idea for the worst drop: "in 95 out of 100 futures, my
     worst drop stayed under X%."
 - Success is decided by statistical evidence, not by a good feeling.
@@ -112,7 +112,7 @@ Keep it simple and straightforward.
 
 ### Monte Carlo
 
-- Build thousands of random trade sequences from the best estimate trades.
+- Build thousands of random trade sequences from the best estimate trades (the same trade can come up twice).
 - Get distributions of: account growth, max drawdown, win-to-loss ratio.
 
 ### Validation
@@ -215,7 +215,7 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 
 ### PDF and CDF
 
-- PDF = Probability Density Function: how likely each value is. The bell curve is the PDF of a
+- PDF = Probability Density Function: how dense the values are around each point (higher = more common). The bell curve is the PDF of a
   normal distribution: values near the mean are common, far from it are rare.
   - f(x) = 1 / (σ·√(2π)) · e^(−½·((x − μ) / σ)²). μ = mean, σ = std dev.
 - CDF = Cumulative Distribution Function: the chance of a value at or below x. Goes from 0 to 1.
@@ -285,11 +285,11 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 ### Fisher transformation
 
 - z = ½ × ln((1 + r) / (1 − r)) = artanh(r). The opposite of tanh.
-- Input between −1 and 1 (not −1 or 1 exactly). Output: any value, close to a normal distribution.
+- Input between −1 and 1 (not −1 or 1 exactly). Output: any value. For sample correlations, close to a normal distribution.
 
 ### Stationary
 
-- A series is stationary when its mean and std dev stay stable over time.
+- A series is stationary when its mean, std dev and the way it relates to its own past stay stable over time.
 - When a metric (mean, std dev) changes from one period to another, the data is non-stationary for that metric.
 - Removing non-stationarity makes analysis easier and the indicator more useful.
 - Two transformations help: differencing and detrending.
@@ -484,6 +484,6 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 - How to find the max fraction (safe-f):
   1. Set the risk tolerance: a drawdown of more than X%, and the chance of it you accept.
   2. Take the best estimate trades, all the same size.
-  3. Build about a thousand random trade sequences, each as long as the period ahead (e.g. 2 years).
+  3. Build about a thousand random trade sequences (the same trade can come up twice), each as long as the period ahead (e.g. 2 years).
   4. Work out the max drawdown of each one.
   5. Change the fraction and repeat, until the chance of a drawdown over X% matches the one you accept.

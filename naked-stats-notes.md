@@ -32,7 +32,7 @@
 | What | Formula |
 |---|---|
 | Mean | x̄ = Σxᵢ / n |
-| Variance | σ² = Σ(xᵢ − x̄)² / n |
+| Variance | σ² = Σ(xᵢ − x̄)² / n (population; a sample uses n − 1) |
 | Std dev | σ = √variance |
 | Z-score | (x − μ) / σ |
 | Correlation (r) | cov(x, y) / (σₓ · σᵧ), range −1 to 1 |
