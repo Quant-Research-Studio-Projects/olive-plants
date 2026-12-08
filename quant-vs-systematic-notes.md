@@ -7,7 +7,7 @@ They overlap a lot, and people often use the two words for the same thing. But t
 - Fixed rules decide every entry, exit and position size.
 - The system runs them the same way every time. No person makes the call.
 
-## Quantitative: how the edge is found and checked
+## Quantitative: how the patterns are found and checked
 
 - Uses maths, statistics and data to find patterns.
 - Tests whether a pattern is real or just luck.
@@ -18,14 +18,14 @@ They overlap a lot, and people often use the two words for the same thing. But t
 |---|---|
 | Systematic, not very quant | "Buy when price breaks the 20-day high", run mechanically, with little testing behind it |
 | Quant, not systematic | Statistical models for research, but a person still decides each trade |
-| Both | Bandy's approach, and this project |
+| Both | Bandy's approach, and the studio's |
 
 ## In the industry
 
 - **Systematic** is often used for trend-following funds (CTAs).
 - **Quant** is often used for statistics-heavy funds (stat-arb, high-frequency trading).
 
-## In this project
+## In the studio
 
-- **Quant:** the Python side (`data-analysis`) finds and tests the edge.
-- **Systematic:** the same rules run automatically through `trade-plumber`.
+- **Quant:** the Python side (`data-analysis`) finds and tests the patterns.
+- **Systematic:** every day trade-plumber asks for entries and carries out the trades, the same way every time.

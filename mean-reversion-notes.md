@@ -1,4 +1,4 @@
-# Mean Reversion Systems (Howard Bandy)
+# Mean Reversion Trading Systems (Howard Bandy)
 
 ## Day 1
 
@@ -33,77 +33,18 @@
 
 **Swing trades:** last from one day to a few days. Short holding periods.
 
-### Interesting things to research (checked 2026-11-21)
+### Two claims from the book, tested
 
-Data: daily prices from Yahoo, SPY 1993–2026, QQQ 1999–2026.
-No trading costs. "Rising market" = price above its 200-day average.
-
-**1. Prices act differently when rising than when falling. In rising markets, drops are steeper and shorter.**
-**Verdict: true.**
-
-- SPY in a rising market, swings of 5% or more (median):
-  - Drops: 17 days long, −0.49% a day.
-  - Rises: 56 days long, +0.26% a day.
-  - So drops are about 3× shorter and 2× steeper.
-- QQQ shows the same (drops 14.5 days, rises 28 days).
-- In a falling market (price below the 200-day average), daily moves are twice as big:
-  SPY 1.89% a day vs 0.86% in a rising market. Rebounds are fast and sharp too.
-- Why it matters: in a rising market, short sharp dips are the ones to buy. This is the base for
-  the RSI(2) idea with a 200-day filter.
-
-**2. Stocks with a high P/E one year tend to have a lower P/E the next year.**
-**Verdict on Apple: loosely true, but the "normal" P/E moved.**
-
-- P/E = price ÷ earnings per share (EPS). It's how many dollars you pay for $1 of yearly profit.
-  P/E 38 = you pay $38 for each $1 Apple earns in a year.
-- Apple, fiscal years 2007–2026 (EPS from SEC EDGAR, Apple's own filings; price from Yahoo at each
-  year end, late September). Median P/E: 19.1.
-  - After a high-P/E year (above 19.1), P/E fell the next year 6 times out of 9 (median −6%).
-  - After a low-P/E year, P/E fell only 3 times out of 10 (median +8%).
-- P/E can fall in two ways: the price drops, or the earnings catch up.
-  - 2007 → 2008: 39 → 19. The price dropped 16% (the 2008 crash) and EPS grew 71%.
-  - 2020 → 2021: 34 → 26. The price went **up** 31%, but EPS grew 71%. Earnings caught up.
-  - 2019 → 2020: 18 → 34. The price doubled while EPS grew only 10%.
-- The catch: Apple's "normal" changed. P/E was 12–19 from 2011 to 2019, and 25–38 since 2020.
-  Anyone who sold in 2020 because "P/E 34 is too high, it will come back to 19" missed a big
-  rise. Mean reversion needs a stable mean, and here the mean moved.
-- Now: P/E 38.0 at the end of FY2026 (EPS $8.98). With today's price ($342.56, 20 Nov), about 38.
-- One stock proves nothing. The claim is about many stocks; that test comes later.
-
-
-- Why a high P/E can come down: a bad earnings year pushes P/E up; when earnings recover, P/E
-  falls back. So part of it is just earnings bouncing around.
-- Research behind it: Basu (1977), low-P/E stocks beat high-P/E stocks; De Bondt and Thaler (1985),
-  the worst stocks of the last 3–5 years beat the best ones over the next few years.
-- Test later in the "Fundamentals corner" (SEC EDGAR data). Watch for survivorship bias: companies
-  that went bust drop out of the data.
-- Look at it by hand now: see "How to check it yourself" below.
-
-### How to check it yourself
-
-**TradingView (prices, free account is enough)**
-
-1. Open tradingview.com, search `SPY`, open the chart, set the time frame to **1D** (daily).
-2. Add indicators (the "Indicators" button):
-   - **Moving Average**, length 200: above it = rising market, below it = falling market.
-   - **Bollinger Bands**, length 20, StdDev 2: price under the lower band = about 2 standard
-     deviations below the 20-day mean (the z-score idea).
-   - **RSI**, change length to 2: below 10 = very oversold (Connors).
-3. Claim 1: scroll back through a rising period and compare how many bars the drops take vs the rises.
-
-**stockanalysis.com (company numbers, for the P/E claim)**
-
-1. Open <https://stockanalysis.com/fundamental-chart/>.
-2. Pick a company (e.g. AAPL) and a number (e.g. **PE Ratio**).
-3. Look at it over many years: when P/E was very high one year, what happened the next?
-4. Try a few companies that had a big earnings drop and see if P/E jumped and then came back.
+1. Prices act differently when rising than when falling: in rising markets, drops are steeper
+   and shorter. **True** for SPY and QQQ. [Drops vs rises in SPY](https://quantresearch.studio/notes/spy-drops-vs-rises/)
+2. A high P/E one year tends to be lower the next. **Loosely true** for Apple, but its "normal"
+   P/E moved. [Apple P/E](https://quantresearch.studio/notes/apple-pe/)
 
 ### ETFs
 
 - Most are built to follow an index.
 - Very liquid: SPY (S&P 500), QQQ (Nasdaq 100), IWM (Russell 2000, small companies), EEM
   (emerging markets), GLD (gold).
-  - The book list said IWN: that is the Russell 2000 *Value* fund. Check which one Bandy means.
 - Sector funds:
   - XLB materials
   - XLE energy
@@ -139,7 +80,7 @@ Keep it simple and straightforward.
 
 ### The steps
 
-1. In-sample: data to build and tune the model. Short.
+1. In-sample: data to build and tune the model. A short period.
 2. Optimise: try options, keep the best. Best in-sample can be luck.
 3. Out-of-sample: new data the model never saw. The honest test.
 4. Walk-forward: repeat 1–3, moving forward in time.
@@ -148,7 +89,6 @@ Keep it simple and straightforward.
 7. Trade the signals.
 8. Monitor: results drop → trade smaller or stop.
 9. Resync: run the walk-forward again.
-
 
 ### Distributions
 
@@ -168,7 +108,6 @@ Keep it simple and straightforward.
 - Variance: spread around the mean. Std dev = √variance, same units as the trades.
 - Skewness: how asymmetric (lopsided) the distribution is around the mean. Long left tail = rare big losses.
 - Kurtosis: "tailedness", how prone to extreme values (outliers) vs a normal distribution. High = rare big surprises. Bandy says "peakedness": old view, it's about the tails.
-
 - Mean and std dev: the usual way to describe trade results.
 
 ### Monte Carlo
@@ -225,7 +164,6 @@ Keep it simple and straightforward.
 - `direction`: rising or falling.
 - `holding_days`: most days to hold.
 - `profit_target`: % gain that closes the trade.
-- Example: (3, 0, 7, 05).
 
 ### Rules
 
@@ -239,35 +177,22 @@ Keep it simple and straightforward.
 
 ### Summary
 
-**Account**
-
-- Initial capital.
-- Ending capital.
-- Net profit, net profit %.
-- Exposure: % of time in the market.
-- Net risk-adjusted return: net profit % ÷ exposure.
-- Annual return.
-
-**All trades**
-
-- Avg profit/loss, avg profit/loss %.
-
-**Winners**
-
-- Total profit.
-- Avg profit, avg profit %.
-- Largest win.
-
-**Losers**
-
-- Total loss.
-- Avg loss, avg loss %.
-- Largest loss.
+- **Account:** initial and ending capital, net profit (and %), exposure (% of time in the
+  market), net risk-adjusted return (net profit % ÷ exposure), annual return.
+- **All trades:** average profit/loss (and %).
+- **Winners:** total profit, average profit (and %), largest win.
+- **Losers:** total loss, average loss (and %), largest loss.
 
 ## Day 4 (2026-11-30): chapter 5, Transformations
 
 Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-systems-by-howard-bandy/>
-(someone's notes on the book).
+(someone's notes on the book), <https://en.wikipedia.org/wiki/Fisher_transformation>,
+<https://en.wikipedia.org/wiki/Hyperbolic_functions>, <https://en.wikipedia.org/wiki/Stationary_process>,
+<https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/detrended-price-oscillator-dpo>,
+<https://backtrader.readthedocs.io/en/latest/_modules/backtrader/indicators/dv2.html> (DV2),
+<https://www.aaii.com/journal/article/classic-technical-indicators-the-basics-of-the-relative-strength-index> (RSI),
+<https://chartschool.stockcharts.com/table-of-contents/market-indicators/advance-decline-line> (breadth),
+<https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochastic-oscillator> (stochastic).
 
 ### Indicators
 
@@ -286,7 +211,7 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 
 - Bounded: has a lowest and a highest value. Stochastic oscillator.
 - Unbounded: no limits. Z-score, Bollinger %B.
-- Used for: classifying indicators. 
+- Used for: classifying indicators.
 
 ### PDF and CDF
 
@@ -317,9 +242,8 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 
 - Re-scales the data to a new mean and std dev.
 - Y = (X − input mean) / input std dev × new std dev + new mean
-- Z-score: normalizes the indicator to a mean == 0 and a std_dev == 1, whatever the original distribution.
+- Z-score: normalizes the indicator to a mean 0 and std dev 1, whatever the original distribution.
   - Z = (X − mean) / std dev: how many std devs a value is from the mean.
-  - Same as the `z_score` in `indicators/mean_reversion.py`.
 - Used for: mean reversion entries, e.g. price 2 std devs below the 20-day mean (Bollinger Bands, Day 1).
 
 ### Out-of-range values
@@ -328,7 +252,7 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 - The transformation must give an accurate, deterministic output (same input → same output) for
   every input, even those out of range.
 - Clip: replace a value that is out of range with the limit.
-- Squash: push extreme values inside the range instead of cutting them. use the "logistic function".
+- Squash: push extreme values inside the range instead of cutting them, e.g. with the logistic function.
   - Keeps as much of the linear relationship as possible and handles unknown out-of-range values.
 - Done with sigmoid functions, which can change the output range.
 - Used for: unbounded indicators, when new data goes past the min and max we know.
@@ -406,9 +330,7 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 
 ### Detrended price oscillator (DPO)
 
-- DPO = close − moving average. The high-frequency residual.
-  - Same as `detrended_price_oscillator` in `indicators/mean_reversion.py` (as a %, uses `vs_average`).
-- Above 0: price above the MA. Below 0: price below the MA. Crossing 0: price crossing the MA.
+- DPO = close − moving average. The high-frequency residual.- Above 0: price above the MA. Below 0: price below the MA. Crossing 0: price crossing the MA.
 - Mean reversion: enter when the DPO is below 0 (oversold).
 - StockCharts' DPO shifts the MA back by (length / 2 + 1) days, to find cycles. Its last value is
   days old, so it can't give today's signal. Bandy's detrending has no shift.
@@ -416,20 +338,9 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 ### Position in range (PIR)
 
 - Where a value sits inside its own range over a lookback: 0 = lowest, 100 = highest.
-- PIR = (x − lowest x) / (highest x − lowest x) × 100, over the last n bars.
-  - Same as `position_in_range` in `indicators/mean_reversion.py`. NaN when the window is flat or has a missing value.
-- Same idea as the stochastic oscillator, which does it on price.
+- PIR = (x − lowest x) / (highest x − lowest x) × 100, over the last n bars.- Same idea as the stochastic oscillator, which does it on price.
 - Bandy feeds the DPO into PIR: "Position In Range of Detrended Oscillator" (listing 5.6), then a
-  system on it, PIRDPO (listing 5.7). Rules not read yet.
-
-Checked against: <https://en.wikipedia.org/wiki/Fisher_transformation>,
-<https://en.wikipedia.org/wiki/Hyperbolic_functions>, <https://en.wikipedia.org/wiki/Stationary_process>,
-<https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/detrended-price-oscillator-dpo>,
-<https://backtrader.readthedocs.io/en/latest/_modules/backtrader/indicators/dv2.html> (DV2),
-<https://www.aaii.com/journal/article/classic-technical-indicators-the-basics-of-the-relative-strength-index> (RSI),
-<https://chartschool.stockcharts.com/table-of-contents/market-indicators/advance-decline-line> (breadth),
-<https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochastic-oscillator> (stochastic).
-
+  system on it, PIRDPO (listing 5.7).
 
 ### DV (David Varadi), with a rank transformation
 
@@ -447,9 +358,9 @@ Checked against: <https://en.wikipedia.org/wiki/Fisher_transformation>,
 - Example: the advance-decline index. Each stock adds one thing: did its last close go up or down
   from the one before?
 - DiffIndex = AdvIss / (AdvIss + DecIss). AdvIss = stocks that went up, DecIss = stocks that went down.
-- Output between 0 and 1: the share of stocks that went up.
+- Output between 0 and 1: the percentage of stocks that went up.
 - Daily history for NYSE and NASDAQ is easy to find.
-- Used for: market breadth, how many stocks join a move. Trading an index ETF (e.g. SPY), its
+- Used for: market breadth, how many stocks join a move. When trading an index ETF (e.g. SPY), its
   price alone doesn't show if the move is broad or just a few big stocks.
   - Index up + most stocks up: the move is confirmed.
   - Index up + fewer stocks up (divergence): the move is weak, maybe a turning point.
@@ -469,7 +380,7 @@ Checked against: <https://en.wikipedia.org/wiki/Fisher_transformation>,
 - The same thing, simpler: RSI = 100 × G / (G + L).
   - 100 − 100 / (1 + RS) = 100 × RS / (1 + RS)
   - Put RS = G / L in, multiply top and bottom by L: 100 × G / (G + L).
-- So RSI = the share of the movement that went up, from 0 to 100.
+- So RSI = the percentage of the movement that went up, from 0 to 100.
 - Used for: oversold / overbought, from how the recent moves split between up and down.
 - RSI(2) below 10: very oversold (Day 1). Buy it only in a rising market (price above the 200-day
   average): short sharp dips there tend to come back (Day 1, claim 1).
@@ -496,7 +407,7 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 
 - Sell when the trade is up by a set %.
 - Closer target: more winning trades, less profit on each.
-- Used for: small trades, less than about 2%.
+- Used for: small targets, under about 2%.
 
 ### Trailing exit (trailing stop)
 
@@ -508,7 +419,7 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 
 - A stop at a fixed price below the entry. It never moves.
 - Not the same as a trailing exit: in the example above, it stays at 95.
-- Hurts swing trading systems. Our PIRDPO test agrees: the 5% stop hurt QQQ and BTC.
+- Hurts swing trading systems. The PIRDPO test agrees ([PIRDPO](https://quantresearch.studio/notes/pir-dpo/)): the 5% stop hurt QQQ and BTC.
 - Without it, single losses can be deep: up to 17% (QQQ) and 24% (BTC) in that test.
 
 ## Day 6 (2026-12-04): chapters 7 and 8, Entries and Risk (to page 160)

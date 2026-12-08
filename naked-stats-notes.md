@@ -18,14 +18,14 @@
 
 - **Correlation** = how much two things move together (temp ↔ ice cream sales). r gives strength + direction.
 - **Correlation ≠ causation.** A third factor or chance can explain it. Test enough variants and some will correlate with returns by coincidence: the root of overfitting.
-- **Regression** = best-fit line for a relationship, controlling for other factors. Still association, not proof of a causal lever.
+- **Regression** = best-fit line for a relationship, controlling for other factors. Still association, not proof that one causes the other.
 
 ## Inference & pitfalls
 
 - **Inference** = best guess at the explanation behind a pattern, via probability. Not guaranteed.
 - **Statistical inference** = drawing conclusions from a sample, not just describing it.
 - **"Statistically significant" ≠ "will keep working."** It's about how surprising a result is by chance, not effect size or durability.
-- **Selection / survivorship bias:** judging only survivors (listed stocks, live funds, strategies in the backtest universe) inflates how good things looked in advance.
+- **Selection / survivorship bias:** judging only survivors (listed stocks, live funds, strategies in the backtest universe) makes results look better than they were.
 
 ## Formulas
 
@@ -37,7 +37,3 @@
 | Z-score | (x − μ) / σ |
 | Correlation (r) | cov(x, y) / (σₓ · σᵧ), range −1 to 1 |
 | Sharpe ratio | (mean return − risk-free rate) / std dev of returns |
-
-## Why it matters (Phase 00 milestone)
-
-A backtest Sharpe can mislead: small samples inflate apparent significance, testing many variants manufactures spurious correlation (data snooping), and survivorship/selection bias overstates results.
