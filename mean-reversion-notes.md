@@ -330,7 +330,8 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 
 ### Detrended price oscillator (DPO)
 
-- DPO = close − moving average. The high-frequency residual.- Above 0: price above the MA. Below 0: price below the MA. Crossing 0: price crossing the MA.
+- DPO = close − moving average. The high-frequency residual.
+- Above 0: price above the MA. Below 0: price below the MA. Crossing 0: price crossing the MA.
 - Mean reversion: enter when the DPO is below 0 (oversold).
 - StockCharts' DPO shifts the MA back by (length / 2 + 1) days, to find cycles. Its last value is
   days old, so it can't give today's signal. Bandy's detrending has no shift.
@@ -338,7 +339,8 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 ### Position in range (PIR)
 
 - Where a value sits inside its own range over a lookback: 0 = lowest, 100 = highest.
-- PIR = (x − lowest x) / (highest x − lowest x) × 100, over the last n bars.- Same idea as the stochastic oscillator, which does it on price.
+- PIR = (x − lowest x) / (highest x − lowest x) × 100, over the last n bars.
+- Same idea as the stochastic oscillator, which does it on price.
 - Bandy feeds the DPO into PIR: "Position In Range of Detrended Oscillator" (listing 5.6), then a
   system on it, PIRDPO (listing 5.7).
 
@@ -522,3 +524,80 @@ Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-syst
 ### S2 system (RSI)
 
 - Long when RSI drops below a level (31 in the book). Exit when it rises above 75.
+
+## Day 8 (2026-12-10): end of chapter 9, multiple systems, last chapter
+
+Checked against: <https://smarttradingstrategies.com/mean-reversion-trading-systems-by-howard-bandy/>
+(someone's notes on the book),
+<https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/connorsrsi> (ConnorsRSI),
+<https://c.mql5.com/forextsd/forum/119/connorsrsi-pullbacks-guidebook.pdf> (ConnorsRSI Pullbacks Guidebook, Connors Research, 2012),
+<https://www.cboe.com/tradable_products/vix/faqs> (VIX).
+
+### ConnorsRSI pullback (Larry Connors, Cesar Alvarez and Matt Radtke)
+
+1. Streak duration: how many closes in a row in the same direction. Up streaks count up (+1, +2,
+   +3), down streaks count down (−1, −2, −3). An unchanged close sets it to 0.
+   - Example: closes up, up, down, down, down, same, up → +1, +2, −1, −2, −3, 0, +1.
+2. Transform it: the 2-day RSI of the streak duration.
+3. Combine: the average of three indicators, each from 0 to 100:
+   - RSI of the close
+   - RSI of the streak duration
+   - percent rank of the one-day return (%): the share of the last 100 daily returns lower than today's
+- ConnorsRSI(3,2,100) = [RSI(close, 3) + RSI(streak, 2) + PercentRank(100)] / 3
+- Connors: a very robust indicator, better than any of its three parts alone.
+- Less than one trade per ticker per year.
+- Accuracy and average gain per trade are very high.
+
+Rules (each letter is a setting to choose):
+
+1. Price above $5.
+2. Average volume over the last 21 days of at least 250,000 shares a day.
+3. ADX(10) above 30: the recent trend is strong.
+4. Today's low is at least W% below yesterday's close (W = 2, 4, 6 or 8).
+5. Today's close is in the bottom X% of the day's range (X = 10 or 25).
+   - Closing range = (close − low) / (high − low).
+6. ConnorsRSI below Y (Y = 5 to 15).
+7. Buy tomorrow with a limit order Z% below today's close (Z = 4, 6, 8 or 10).
+8. Sell at the close when ConnorsRSI closes above N (N = 50, 60, 70 or 80).
+
+- The guidebook's example: W = 4, X = 25, Y = 10, Z = 8, N = 70.
+
+### Dual time frame
+
+- Enter long when the price is oversold short term, but not long term.
+- Two indicators: RSI on daily bars, RSI on weekly bars.
+  - Weekly RSI above one level, daily RSI below another.
+
+### VIX
+
+- How much the market expects the S&P 500 to move in the next 30 days.
+- Made by Cboe from S&P 500 option prices, not from past prices.
+- It's very mean reverting: high values tend to come back down.
+- It moves against SPY: VIX up, SPY down, and the other way round.
+
+### Multiple systems
+
+- Validation: the least biased estimate of future performance comes from the out-of-sample trades
+  of the walk-forward.
+
+### Correlation between systems
+
+- Negative: the two systems never trade on the same day.
+- Perfect: both trade on the same days, so they lose together. The drawdown is twice as big as one system alone.
+- Uncorrelated: they trade on unrelated days. Losses can still land close together, but not often.
+
+### Daily equity instead of trades
+
+- Matching trades by day to see how much they overlap is hard.
+- Easier: run the simulations on the account's daily changes, not on closed trades.
+- The account is valued at each day's close, so the drops during a trade show up too.
+- Needed when trades are highly correlated (ConnorsRSI): the trades alone can't set risk or position size.
+
+### It doesn't work anymore (last chapter)
+
+- A system stops working when the model no longer fits the data: the signals no longer come before
+  profitable trades.
+- Every profitable system recognizes and exploits some inefficiency in the price.
+- As more traders see the inefficiency, each trade earns less, until the profit is gone.
+- Once the inefficiency is gone, what's left is noise.
+- Every system ends up with a profit that only covers the execution costs (commission and slippage).
