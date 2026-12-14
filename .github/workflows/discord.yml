@@ -1,0 +1,34 @@
+name: Discord Integration
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    env:
+      REPO: ${{ github.event.repository.name }}
+      TITLE: ${{ github.event.pull_request.title }}
+      LINK: ${{ github.event.pull_request.html_url }}
+      MERGED_BY: ${{ github.event.pull_request.merged_by.login }}
+    steps:
+      - name: Build the message
+        run: |
+          jq -n --arg repo "$REPO" --arg title "$TITLE" --arg link "$LINK" --arg by "$MERGED_BY" \
+            '{content: "📦 **\($repo)**: \($title) (merged by \($by))\n<\($link)>", allowed_mentions: {parse: []}}' \
+            > message.json
+      - name: Post to #announcements
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_ANNOUNCEMENTS }}
+        run: |
+          curl -fsS -H "Content-Type: application/json" -d @message.json "$WEBHOOK"
+      - name: Post to #help-and-resources
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_HELP }}
+        run: |
+          curl -fsS -H "Content-Type: application/json" -d @message.json "$WEBHOOK"
