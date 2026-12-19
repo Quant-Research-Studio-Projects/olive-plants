@@ -90,3 +90,17 @@ Show a company's strengths and weaknesses.
 - **Market value ratios:** the share price compared to the company's numbers, to judge if the stock is overvalued or undervalued.
   - **Price to earnings (P/E):** share price / EPS. A high P/E can mean growth is expected, or that the stock is overvalued. A low P/E can mean it's undervalued, or that the outlook is weak.
   - **Price to sales (P/S):** share price / revenue per share.
+
+## Income statement deep dive
+
+- **Revenue growth:** shows business momentum.
+  - Percentage change: ((current period − previous period) / previous period) × 100
+  - Up: sales are growing. Down: sales are falling.
+- **Margins:** key to understanding profitability and efficiency.
+  - **Gross margin** (revenue left after COGS): ((revenue − COGS) / revenue) × 100
+  - **Operating margin** (revenue left after operating costs): (operating income / revenue) × 100, or ((revenue − COGS − OPEX) / revenue) × 100
+- **Profitability:** the ability to make earnings compared to revenue, assets and equity.
+  - **Net profit margin** (revenue left after all expenses, taxes and interest): (net income / revenue) × 100
+  - **ROA (return on assets):** (net income / total assets) × 100
+  - **ROE (return on equity):** return made on shareholders' equity. (net income / shareholders' equity) × 100
+- **ARPU (average revenue per user):** total revenue / users (same period)
