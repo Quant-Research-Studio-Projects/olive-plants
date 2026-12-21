@@ -172,3 +172,94 @@ Shows if reported earnings are backed by real cash, and the company's liquidity 
   - **DIO (days inventory outstanding):** days to sell the inventory.
   - **DSO (days sales outstanding):** days to collect cash from customers.
   - **DPO (days payable outstanding):** days to pay suppliers.
+
+### Reading the cash flow
+
+- **Operating:** positive is healthy, the business makes cash.
+- **Investing:** negative can mean investing in long-term growth.
+- **Financing:** positive year after year can mean it relies on debt. Negative can mean repaying debt, buying back shares or paying dividends.
+- **Trends:** compare several periods.
+
+### Example: Apple, fiscal 2020
+
+Source: [Apple's fiscal 2020 statements](https://www.apple.com/newsroom/pdfs/FY20_Q4_Consolidated_Financial_Statements.pdf), in billions of dollars.
+
+- **CFO:** 80.7
+- **CFI:** −4.3
+- **CFF:** −86.8 (mostly buybacks 72.4 and dividends 14.1)
+- **Net change in cash:** −10.4
+- **FCF:** 80.7 − 7.3 capex = 73.4
+- **Operating cash flow margin:** 80.7 / 274.5 revenue = 29.4%
+- **Cash flow coverage ratio:** 80.7 / 112.4 total debt = 0.72. One year of operating cash covers 72% of the debt.
+- **FCFE:** 80.7 − 7.3 + 2.5 net borrowing = 75.9
+- **Result:** strong. Cash fell because Apple returned more to shareholders than it made that year.
+
+### Example: General Electric, 2020
+
+Source: [GE's 2020 10-K](https://www.sec.gov/Archives/edgar/data/40545/000004054521000011/), whole company, in billions of dollars.
+
+- **CFO:** 3.6
+- **CFI:** 16.6 (positive: more cash came in from investing activities than went out)
+- **CFF:** −19.9 (total debt fell from 90.9 to 75.1)
+- **Net change in cash:** 0.5 (includes 0.1 from exchange rates)
+- **FCF:** 3.6 − 3.3 capex = 0.3
+- **Operating cash flow margin:** 3.6 / 79.6 revenue = 4.5%
+- **Cash flow coverage ratio:** 3.6 / 75.1 total debt = 0.05. One year of operating cash covers 5% of the debt.
+- **Result:** weak. The business made cash, but very little for its size and debt, and almost nothing was left after capex.
+
+### Example: Uber, 2019
+
+Source: [Uber's SEC data](https://data.sec.gov/api/xbrl/companyfacts/CIK0001543151.json), in billions of dollars.
+
+- **CFO:** −4.3
+- **CFI:** −0.8
+- **CFF:** 8.9 (mostly the IPO, 8.0)
+- **Net change in cash:** 3.8
+- **FCF:** −4.3 − 0.6 capex = −4.9
+- **Operating cash flow margin:** −4.3 / 14.1 revenue = −30.5%
+- **Cash flow coverage ratio:** −4.3 / 5.7 total debt = −0.75. Operating cash covers none of the debt.
+- **FCFE:** −4.3 − 0.6 + 1.2 net borrowing = −3.7
+- **Result:** cash went up, but from investors, not from the business.
+- **Trend:** CFO turned positive in 2022 (0.6) and reached 10.1 in 2025.
+
+## Common size analysis
+
+Turns the statements into percentages, so companies of different sizes can be compared. Works best within the same industry.
+
+- **Vertical:** one period. Each line as a percentage of total revenue (COGS, operating expenses, net income). On the balance sheet, as a percentage of total assets.
+- **Horizontal:** several periods. How much each line changed compared to the first year (the base year).
+
+### Example: companies A and B, growth over 5 years
+
+- **Revenue:** A 100%, B 60%. A grew faster. Possible reasons: more aggressive, new products, product quality.
+- **Expenses:** A 100%, B 67%.
+- **Net income:** A 250%, B 100%. A turned more of its revenue into profit.
+
+## Trend analysis
+
+Financial performance over a period, from past statements: how the numbers and ratios change, and the patterns.
+
+- **Revenue growth:** is the customer base growing, is it gaining market share, are there new products?
+- **Profitability ratios:** trends in gross, operating and net profit margin. Show how well it manages costs.
+- **Efficiency ratios:** how well it uses its resources.
+- **Liquidity ratios:** can it meet its short-term obligations?
+- **Solvency ratios:** long-term financial health and how it manages debt.
+
+## Off-balance sheet items
+
+Assets and obligations not shown on the balance sheet that can still affect the company.
+
+- **Operating leases:** now mostly on the balance sheet. Leases of 12 months or less can stay off.
+- **Contingent liabilities:** possible obligations that depend on how something turns out, like a lawsuit. [US rules](https://dart.deloitte.com/USDART/home/codification/liabilities/asc450-10/deloitte-s-roadmap-contingencies-loss-recoveries/chapter-2-loss-contingencies-commitments/2-3-recognition):
+  - Probable, and the amount can be estimated: recorded in the accounts.
+  - Reasonably possible: explained in the footnotes.
+  - Remote: usually not mentioned.
+
+### Examples
+
+- **Positive: Apple v Samsung, 2012.** Apple sued over patents and Samsung sued back. The jury [awarded Apple about $1.05 billion and Samsung nothing](https://www.macrumors.com/2012/08/24/jury-reaches-verdict-in-apple-vs-samsung-trial/). The award was later reduced, and they settled in 2018.
+- **Negative: Enron, 2001.** Off-balance sheet entities hid debt and inflated earnings. [Its own correction](https://picker.uchicago.edu/Enron/8K%2811-8-01%29.pdf) for 2000: debt up from 10.2 to 10.9 billion dollars, net income down from 979 to 847 million.
+
+## Footnotes
+
+Extra information and context for the statements: accounting policies, debt details, contingent liabilities.
