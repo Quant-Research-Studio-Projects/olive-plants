@@ -25,6 +25,8 @@
   fundamentals/
     AAPL/
       AAPL_YEAR_raw.json
+      AAPL_YEAR.csv
+      AAPL_YEAR_details.json
 ```
 
 - One CSV per ticker and timeframe: `<SYMBOL>_<TIMEFRAME>.csv` (`BTC/USD` → `BTC-USD_DAY.csv`).
@@ -33,6 +35,12 @@
   for splits and dividends.
 - Company reports: one JSON per company with its last 10 yearly reports, exactly as the script
   prints them.
+- Clean numbers: trade-plumber turns those reports into one CSV per company, one row per year, with the
+  same columns, units and signs for every company. Python reads only this file.
+  - An empty cell means the number is missing. Debt 0 means the company has none.
+  - `reviewed` is the date the company was approved. Only approved companies are published.
+  - The details file says where each number comes from. It's for people, not for Python.
+  - Only yearly reports. Quarterly ones can be fetched, but not cleaned.
 - One source per file: never mix Alpaca and Kraken bars.
 - Both sides find the folder through `TRADE_PLUMBER_DATA_DIR`, with no default.
 
