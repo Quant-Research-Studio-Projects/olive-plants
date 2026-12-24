@@ -191,6 +191,7 @@ Source: [Apple's fiscal 2020 statements](https://www.apple.com/newsroom/pdfs/FY2
 - **FCF:** 80.7 − 7.3 capex = 73.4
 - **Operating cash flow margin:** 80.7 / 274.5 revenue = 29.4%
 - **Cash flow coverage ratio:** 80.7 / 112.4 total debt = 0.72. One year of operating cash covers 72% of the debt.
+  - Total debt here is commercial paper (5.0) and term debt (107.4), from [the 2020 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/). Finance leases are not counted.
 - **FCFE:** 80.7 − 7.3 + 2.5 net borrowing = 75.9
 - **Result:** strong. Cash fell because Apple returned more to shareholders than it made that year.
 
