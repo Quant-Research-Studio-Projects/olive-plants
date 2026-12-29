@@ -264,3 +264,80 @@ Assets and obligations not shown on the balance sheet that can still affect the 
 ## Footnotes
 
 Extra information and context for the statements: accounting policies, debt details, contingent liabilities.
+
+## Advanced financial ratios and metrics
+
+Turn the raw financial figures into comparable measures of performance, efficiency, liquidity, solvency and valuation.
+
+### Profitability ratios
+
+Ability to generate earnings relative to revenue, assets and invested capital.
+
+- **Revenue and profit:** revenue is all the money from sales. Profit is what is left after expenses. Expenses are the costs of the period, liabilities are what the company still owes.
+- **Gross margin:** revenue left after COGS. (revenue − COGS) / revenue
+  - High: more of each dollar of sales is left after COGS.
+  - Compare it with industry peers.
+- **Operating margin:** earnings from the core operations, before interest and taxes. Operating income / revenue
+  - High: better operational cost management.
+- **EBIT margin:** earnings before interest and taxes, relative to revenue. EBIT / revenue
+  - High: more efficient at generating operating profit from its revenue.
+- **EBITDA margin:** earnings before interest, taxes, depreciation and amortization, relative to revenue. EBITDA / revenue
+  - High: more earnings from its operations relative to its revenue. Not the same as cash flow.
+- **Net profit margin:** percentage of revenue that remains as net income after all expenses: COGS, operating expenses, interest and taxes. Net income / revenue
+  - High: efficient at turning its revenue into net income.
+- **ROE (return on equity):** net income relative to shareholders' equity. Net income / shareholders' equity
+  - Is the company generating a return for shareholders?
+- **ROA (return on assets):** net income relative to assets. Net income / total assets
+  - Efficiency at using assets to generate profits.
+- **ROIC (return on invested capital):** return on the money invested in the company, both equity and debt.
+  - Simple version: (net income − dividends) / total invested capital
+  - [Standard version](https://corporatefinanceinstitute.com/resources/valuation/return-on-invested-capital/): NOPAT / invested capital. NOPAT is the operating profit after tax: EBIT × (1 − tax rate)
+- **CAC (customer acquisition cost):** the cost of getting each new customer. [Sales and marketing costs / new customers](https://corporatefinanceinstitute.com/resources/accounting/customer-acquisition-cost/), same period.
+  - High: the business relies on marketing or sales efforts to grow the customer base.
+- **NIM (net interest margin):** for banks and financial institutions. [(Interest income − interest expense) / average earning assets](https://en.wikipedia.org/wiki/Net_interest_margin)
+
+### Efficiency ratios
+
+How effectively a company uses its assets and resources.
+
+- **Asset turnover:** ability to generate revenue from assets. Net sales / average total assets
+- **Inventory turnover:** how quickly the company sells its inventory. COGS / average inventory
+  - High: products sell fast.
+  - Excessively high: can mean insufficient inventory.
+- **Receivables turnover:** how effectively a company collects payments from its customers. Net credit sales / average accounts receivable
+  - Extremely high: can mean the credit policies are too strict, which limits sales.
+
+### Liquidity ratios
+
+Ability to meet short-term obligations. Can the company cover them without external financing?
+
+- High: lower financial risk. Low: potential cash flow issues.
+- **Current ratio (working capital ratio):** current assets / current liabilities
+  - Below 1: may struggle to pay.
+- **Acid test ratio (quick ratio):** excludes inventory from current assets. (current assets − inventory) / current liabilities
+- **Cash ratio:** only cash and cash equivalents. Cash and cash equivalents / current liabilities
+  - Above 1: current liabilities are covered with cash only.
+
+### Solvency ratios
+
+Ability to meet long-term financial obligations.
+
+- **Debt-to-equity:** total debt / shareholders' equity
+  - High: more financial leverage (more of the company is funded with debt).
+  - Low: more conservative.
+- **Interest coverage ratio:** ability to pay the interest on its debt. EBIT / interest expense
+  - High: can cover the interest payments.
+- **DSCR (debt service coverage ratio):** can the company cover its debt payments? [Operating income / total debt service](https://en.wikipedia.org/wiki/Debt_service_coverage_ratio) (principal + interest)
+  - Key metric for investors and lenders: shows the capacity to generate enough to pay its debt.
+
+### Valuation ratios
+
+How the market prices a company relative to earnings, revenue, book value, growth expectations, risk and industry. Used to judge if the share price is high, low or reasonable.
+
+- **Price-to-earnings (P/E):** share price / EPS
+  - High: strong growth expectations, or expensive.
+  - Low: undervalued, or no growth expected.
+- **Price-to-sales (P/S):** share price / revenue per share
+- **Price-to-book (P/B):** share price / book value per share. The company's value relative to its net assets.
+  - Book value: total assets − total liabilities. Per share: divided by the number of shares.
+  - High: potentially overvalued compared to its book value.
