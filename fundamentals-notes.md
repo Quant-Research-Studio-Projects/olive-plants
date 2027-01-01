@@ -341,3 +341,56 @@ How the market prices a company relative to earnings, revenue, book value, growt
 - **Price-to-book (P/B):** share price / book value per share. The company's value relative to its net assets.
   - Book value: total assets − total liabilities. Per share: divided by the number of shares.
   - High: potentially overvalued compared to its book value.
+
+## Earnings quality and red flags
+
+### Earnings quality
+
+How accurately and reliably the earnings show the company's performance.
+
+- **Low quality:** unsustainable, volatile, or open to manipulation.
+- **High quality:** typically earnings supported by strong cash flow.
+- **Accruals:** transactions are recorded when they happen, even if no cash has been exchanged yet.
+- **Accrual ratio:** [(net income − operating cash flow) / average total assets](https://investing.com/academy/analysis/sloan-ratio-definition)
+  - High: more of the earnings come from accruals, not cash. Higher risk of manipulation.
+
+### Detecting earnings manipulation
+
+Ways to distort the financial statements.
+
+- **Expense shifting:** changing the timing of expenses to manipulate the reported earnings.
+- **[Cookie jar accounting](https://en.wikipedia.org/wiki/Cookie_jar_accounting):** building reserves in periods of high earnings, to use them in weaker periods.
+
+### Red flags
+
+Help to avoid the traps of businesses with unethical or aggressive accounting practices.
+
+- **Unusual changes in [accounts receivable](https://www.fool.com/investing/general/2003/09/16/a-red-flag-to-watch.aspx):** growing faster than sales, or a receivables turnover that is falling or lower than the industry average.
+- **Inconsistent inventory levels** (raw materials, work in progress, finished products):
+  - Inventory growing faster than sales.
+  - [Inventory turnover](https://analystprep.com/cfa-level-1-exam/?p=47255) falling or lower than the industry average: possible poor inventory management, overstocking or obsolete products.
+- **High debt or rapid debt growth:** look at the financial leverage, and how the company is financed: debt or equity.
+  - A high debt-to-equity that grows fast: the company may rely too much on debt to finance its operations.
+  - Compare it with industry peers.
+- **Frequent or significant changes of auditors:** for example, 3 times in the last 5 years.
+- **Excessive use of off-balance sheet financing:** look in the footnotes.
+
+### Restatements and auditor reports
+
+- **Restatement:** the company corrects financial statements it already issued, because of errors, misrepresentations or accounting irregularities.
+  - Check how often and what changed. Very frequent restatements of significant line items can be concerning.
+  - How does the company handle it? Press releases, conference calls, transparency, proactive measures.
+- **[Auditor's report](https://pcaobus.org/oversight/standards/auditing-standards/details/AS3101):** independent assessment of the company's financial statements by external auditors.
+
+### Management credibility
+
+Can significantly impact the company's long-term success and reputation.
+
+- The people running the company should have the experience, skill and integrity to make decisions aligned with the shareholders' interests.
+- **[Corporate governance](https://learn.saylor.org/mod/book/view.php?id=90112):** the system of rules, practices and processes that directs and controls a company.
+  - Strong: the company operates in a transparent and accountable way.
+
+### Example: Volkswagen "dieselgate", 2015
+
+- It cheated on the emissions tests of its diesel cars, misleading regulators and customers.
+- Result: massive fines, legal issues and loss of trust. In 2017 it agreed to plead guilty and [pay 4.3 billion dollars in the US](https://www.epa.gov/archive/epa/newsreleases/volkswagen-agrees-plead-guilty-pay-43-billion-criminal-and-civil-penalties.html).
